@@ -28,3 +28,4 @@ lines.push(headline);
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, 'headline.txt'), lines.join('\n') + '\n');
 writeFileSync(join(outputDir, 'headline.json'), JSON.stringify({ headline }, null, 2) + '\n');
+// revised in build pass 2: tightened output
