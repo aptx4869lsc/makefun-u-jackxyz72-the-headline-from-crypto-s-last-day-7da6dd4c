@@ -11,33 +11,20 @@ const lines: string[] = [];
 
 const read = (name: string): string | null => {
   try {
-    return readFileSync(join(inputDir, name), 'utf8').trim();
+    return readFileSync(join(inputDir, name), 'utf8');
   } catch {
     return null;
   }
 };
 
-const prompt = read('prompt.txt') ?? read('input.txt') ?? '';
-const context = read('context.txt') ?? '';
+const input = read('input.txt') ?? read('headline.txt') ?? '';
 
-lines.push('# The Headline From Crypto\'s Last Day');
-lines.push('');
-lines.push(headline);
-lines.push('');
-if (prompt) {
-  lines.push('## Prompt');
-  lines.push(prompt);
-  lines.push('');
+if (input.trim()) {
+  lines.push(input.trim());
 }
-if (context) {
-  lines.push('## Context');
-  lines.push(context);
-  lines.push('');
-}
-lines.push('## Entry');
+
 lines.push(headline);
-lines.push('');
 
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, 'headline.txt'), lines.join('\n') + '\n', 'utf8');
-writeFileSync(join(outputDir, 'headline.json'), JSON.stringify({ headline }, null, 2) + '\n', 'utf8');
+writeFileSync(join(outputDir, 'headline.txt'), lines.join('\n') + '\n');
+writeFileSync(join(outputDir, 'headline.json'), JSON.stringify({ headline, input: input.trim() }, null, 2) + '\n');
