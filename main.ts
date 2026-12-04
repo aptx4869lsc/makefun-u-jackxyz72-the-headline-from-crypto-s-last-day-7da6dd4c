@@ -5,7 +5,7 @@ const inputDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const outputDir = '/output';
 
 const headline =
-  'You called it a revolution; the ledger called it a spreadsheet, and the spreadsheet just called in its chips.';
+  "You called it trustless; the only thing it removed was the guy who could explain why you're losing money.";
 
 const lines: string[] = [];
 
