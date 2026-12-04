@@ -17,14 +17,14 @@ const read = (name: string): string | null => {
   }
 };
 
-const input = read('input.txt') ?? read('headline.txt') ?? '';
+const prompt = read('prompt.txt') ?? read('input.txt') ?? '';
+if (prompt.trim()) lines.push(prompt.trim());
 
-if (input.trim()) {
-  lines.push(input.trim());
-}
+const prior = read('prior.txt');
+if (prior && prior.trim()) lines.push(prior.trim());
 
 lines.push(headline);
 
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, 'headline.txt'), lines.join('\n') + '\n');
-writeFileSync(join(outputDir, 'headline.json'), JSON.stringify({ headline, input: input.trim() }, null, 2) + '\n');
+writeFileSync(join(outputDir, 'headline.json'), JSON.stringify({ headline }, null, 2) + '\n');
